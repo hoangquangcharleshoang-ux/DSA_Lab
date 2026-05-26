@@ -1,0 +1,6 @@
+{
+  "name": "DSA Personal Lab",
+  "description": "Nền tảng học tập, thực hành lập trình và mô phỏng trực quan cấu trúc dữ liệu và giải thuật.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

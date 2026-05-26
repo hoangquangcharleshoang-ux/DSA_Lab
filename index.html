@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Suppress benign Vite HMR WebSocket connection errors/unhandled rejections
+      (function() {
+        window.addEventListener('error', function(e) {
+          if (e && e.message && (
+            e.message.indexOf('WebSocket') !== -1 ||
+            e.message.indexOf('websocket') !== -1 ||
+            e.message.indexOf('vite') !== -1 ||
+            e.message.indexOf('HMR') !== -1
+          )) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            return true;
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function(e) {
+          var reason = e.reason;
+          if (reason) {
+            var msg = reason.message || (typeof reason === 'string' ? reason : '');
+            if (
+              msg.indexOf('WebSocket') !== -1 ||
+              msg.indexOf('websocket') !== -1 ||
+              msg.indexOf('vite') !== -1 ||
+              msg.indexOf('HMR') !== -1 ||
+              msg.indexOf('closed') !== -1
+            ) {
+              e.stopImmediatePropagation();
+              e.preventDefault();
+              return true;
+            }
+          }
+        }, true);
+      })();
+    </script>
+    <script>
+      (function() {
+        try {
+          var target = typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : null;
+          if (!target) return;
+
+          // Save original fetch
+          var originalFetch = target.fetch;
+          if (!originalFetch && typeof window !== 'undefined') {
+            try {
+              originalFetch = window.fetch;
+            } catch(e) {}
+          }
+
+          var activeFetch = originalFetch;
+
+          function defineOn(obj) {
+            try {
+              Object.defineProperty(obj, 'fetch', {
+                get: function() {
+                  return activeFetch;
+                },
+                set: function(newValue) {
+                  activeFetch = newValue;
+                },
+                configurable: true,
+                enumerable: true
+              });
+              return true;
+            } catch (e) {
+              return false;
+            }
+          }
+
+          // Try defining first on globalThis/window directly
+          var success = defineOn(target);
+
+          // Fallback to Window.prototype if direct definition failed
+          if (!success && typeof Window !== 'undefined' && Window.prototype) {
+            defineOn(Window.prototype);
+          }
+
+          // Also apply to window if it's different
+          if (typeof window !== 'undefined' && window !== target) {
+            defineOn(window);
+          }
+        } catch (globalErr) {
+          // Fallback ignore
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
